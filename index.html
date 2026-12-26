@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LoongOS 桌面 — macOS 交互逻辑复刻</title>
+<link rel="stylesheet" href="css/wm.css">
+</head>
+<body>
+
+<!-- 引导遮罩：点击后进入桌面（同时解锁音频/全屏等浏览器限制） -->
+<div id="boot">
+  <div class="boot-card">
+    <div class="boot-logo">🍎</div>
+    <h1>LoongOS Desktop</h1>
+    <p>macOS 交互逻辑复刻 · App / 窗口解耦 · 全局菜单栏 · Dock</p>
+    <button id="boot-btn">进入桌面</button>
+    <div class="boot-hint">
+      <span>Cmd 为主修饰键</span> · <span>Cmd+Tab 切换 App</span> · <span>Cmd+Space 聚焦</span> · <span>Cmd+Q 退出</span>
+    </div>
+  </div>
+</div>
+
+<!-- 桌面根 -->
+<div id="desktop" class="hidden">
+
+  <!-- 虚拟桌面：桌面 Space（Finder 画布）+ 全屏 Space -->
+  <div id="spaces"></div>
+
+  <!-- ① 顶部全局菜单栏（系统全局组件，不属于任何窗口） -->
+  <div id="menubar">
+    <div id="menu-left"></div>     <!-- 苹果菜单：固定 -->
+    <div id="menu-center"></div>   <!-- App 菜单：跟随 active_app -->
+    <div id="menu-right"></div>    <!-- 常驻状态栏：时间/网络/音量/.../聚焦 -->
+  </div>
+
+  <!-- 下拉菜单层 -->
+  <div id="menu-popover" class="hidden"></div>
+
+  <!-- ② 窗口层 -->
+  <div id="windows"></div>
+
+  <!-- ③ 底部 Dock -->
+  <div id="dock-wrap">
+    <div id="dock"></div>
+  </div>
+
+  <!-- Spotlight 聚焦弹窗 -->
+  <div id="spotlight" class="hidden">
+    <div class="sp-input-wrap">
+      <span class="sp-icon">🔍</span>
+      <input id="sp-input" type="text" placeholder="聚焦搜索" autocomplete="off" spellcheck="false">
+      <span class="sp-esc">esc</span>
+    </div>
+    <div id="sp-results"></div>
+  </div>
+
+  <!-- 启动台 -->
+  <div id="launchpad" class="hidden"></div>
+
+  <!-- 强制退出对话框 -->
+  <div id="forcequit" class="hidden"></div>
+
+  <!-- 系统动作提示（关于本机/关机/睡眠等） -->
+  <div id="toast" class="hidden"></div>
+
+  <!-- 后台任务栏图标（状态栏点击展开） -->
+  <div id="status-popover" class="hidden"></div>
+</div>
+
+<script src="js/wm_core.js"></script>
+<script src="js/wm_render.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
